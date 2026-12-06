@@ -27,7 +27,6 @@ import DeletionRestorer from '../../containers/deletion-restorer.jsx';
 import TurboMode from '../../containers/turbo-mode.jsx';
 import MenuBarHOC from '../../containers/menu-bar-hoc.jsx';
 import SettingsMenu from './settings-menu.jsx';
-
 import FramerateChanger from '../../containers/tw-framerate-changer.jsx';
 import ChangeUsername from '../../containers/tw-change-username.jsx';
 import CloudVariablesToggler from '../../containers/tw-cloud-toggler.jsx';
@@ -107,6 +106,8 @@ import sharedMessages from '../../lib/shared-messages';
 import SeeInsideButton from './tw-see-inside.jsx';
 import {notScratchDesktop} from '../../lib/isScratchDesktop.js';
 import {APP_NAME} from '../../lib/brand.js';
+
+import webratchLogo from './WZfcAvkQ7CxM761796425541_1796425595.png';
 
 const ariaMessages = defineMessages({
     tutorials: {
@@ -202,7 +203,6 @@ const MenuItemLink = props => (
         <MenuItem>{props.children}</MenuItem>
     </a>
 );
-
 MenuItemLink.propTypes = {
     children: PropTypes.node.isRequired,
     href: PropTypes.string.isRequired
@@ -341,9 +341,9 @@ class MenuBar extends React.Component {
         if (modifier) {
             if (event.key.toLowerCase() === 's') {
                 this.props.handleSaveProject();
-                event.preventDefault();    
+                event.preventDefault();
             } else if (event.key.toLowerCase() === 'o') {
-                event.preventDefault();    
+                event.preventDefault();
                 this.props.onStartSelectingFileUpload();
             }
         }
@@ -491,6 +491,12 @@ class MenuBar extends React.Component {
                 )}
             >
                 <div className={styles.mainMenu}>
+                    <img
+                        alt="WEBRATCH"
+                        src={webratchLogo}
+                        draggable={false}
+                        style={{height: '3rem'}}
+                    />
                     <div className={styles.fileGroup}>
                         {this.props.errors.length > 0 && <div>
                             <MenuLabel
@@ -884,7 +890,6 @@ class MenuBar extends React.Component {
                                 </MenuBarMenu>
                             </MenuLabel>
                         )}
-
                         {this.props.onClickAddonSettings && (
                             <div
                                 className={classNames(styles.menuBarItem, styles.hoverable)}
@@ -926,9 +931,7 @@ class MenuBar extends React.Component {
                             </div>
                         )}
                     </div>
-
                     <Divider className={styles.divider} />
-
                     {this.props.canEditTitle ? (
                         <div className={classNames(styles.menuBarItem, styles.growable)}>
                             <MenuBarItemTooltip
@@ -1011,6 +1014,7 @@ class MenuBar extends React.Component {
                             />
                         ) : []))}
                     </div>
+
                     {/* tw: add a feedback button */}
                     <div className={styles.menuBarItem}>
                         <a
